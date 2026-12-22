@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surat Bebas Laboratorium</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%230f5c55' d='M12 3h8v2h-1v7l8 14a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l8-14V5h-1z'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Surat Bebas Laboratorium</h1>
+    <p>Pengajuan mahasiswa dan verifikasi laboran</p>
+  </div>
+  <div class="replica" aria-live="polite">
+    <span>Dilayani kontainer</span>
+    <code id="replica">-</code>
+    <button type="button" id="probe" class="quiet">Uji 10 request</button>
+  </div>
+</header>
+
+<div id="distribution" class="distribution" hidden></div>
+
+<main>
+  <section class="panel" aria-labelledby="form-title">
+    <h2 id="form-title">Ajukan surat</h2>
+    <form id="app-form" novalidate>
+      <label>Nama lengkap
+        <input name="nama" maxlength="100" autocomplete="name">
+        <small class="error" data-for="nama"></small>
+      </label>
+      <label>NIM
+        <input name="nim" maxlength="15" inputmode="numeric" autocomplete="off">
+        <small class="error" data-for="nim"></small>
+      </label>
+      <label>Judul tugas akhir
+        <textarea name="judul_ta" rows="4" maxlength="250"></textarea>
+        <small class="error" data-for="judul_ta"></small>
+      </label>
+      <div class="actions">
+        <button type="submit" id="submit">Kirim pengajuan</button>
+        <button type="button" id="cancel-edit" class="quiet" hidden>Batal ubah</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="list" aria-labelledby="list-title">
+    <div class="list-head">
+      <h2 id="list-title">Daftar pengajuan</h2>
+      <input type="search" id="search" placeholder="Cari nama, NIM, atau judul" aria-label="Cari pengajuan">
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Saring status">
+      <button type="button" data-status="" aria-pressed="true">Semua <b></b></button>
+      <button type="button" data-status="Pending" aria-pressed="false">Pending <b></b></button>
+      <button type="button" data-status="Disetujui" aria-pressed="false">Disetujui <b></b></button>
+      <button type="button" data-status="Ditolak" aria-pressed="false">Ditolak <b></b></button>
+    </div>
+    <ul id="rows"></ul>
+    <p id="empty" class="empty" hidden></p>
+  </section>
+</main>
+
+<dialog id="detail" aria-labelledby="detail-name">
+  <div class="dialog-head">
+    <div>
+      <h2 id="detail-name"></h2>
+      <p id="detail-nim"></p>
+    </div>
+    <button type="button" class="quiet" data-close>Tutup</button>
+  </div>
+  <p id="detail-title" class="thesis"></p>
+  <p id="detail-status"></p>
+
+  <form id="verify-form" novalidate>
+    <h3>Verifikasi laboran</h3>
+    <label>Nama laboran
+      <input name="petugas" maxlength="100">
+      <small class="error" data-for="petugas"></small>
+    </label>
+    <label>Catatan (wajib jika ditolak)
+      <textarea name="catatan" rows="2" maxlength="300"></textarea>
+      <small class="error" data-for="catatan"></small>
+    </label>
+    <div class="actions">
+      <button type="submit" value="Disetujui">Setujui</button>
+      <button type="submit" value="Ditolak" class="danger">Tolak</button>
+    </div>
+  </form>
+
+  <h3>Riwayat status</h3>
+  <ol id="history"></ol>
+
+  <div class="actions foot">
+    <button type="button" id="print">Cetak surat</button>
+    <button type="button" id="edit" class="quiet">Ubah data</button>
+    <button type="button" id="delete" class="quiet danger-text">Hapus pengajuan</button>
+  </div>
+</dialog>
+
+<article id="letter" aria-hidden="true">
+  <h1>SURAT KETERANGAN BEBAS LABORATORIUM</h1>
+  <p class="number">Nomor: <span data-l="nomor"></span></p>
+  <p>Yang bertanda tangan di bawah ini menerangkan bahwa mahasiswa berikut:</p>
+  <table>
+    <tr><th>Nama</th><td data-l="nama"></td></tr>
+    <tr><th>NIM</th><td data-l="nim"></td></tr>
+    <tr><th>Judul Tugas Akhir</th><td data-l="judul"></td></tr>
+  </table>
+  <p>telah dinyatakan bebas dari seluruh tanggungan laboratorium, baik peminjaman alat maupun kewajiban administrasi lainnya. Surat ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
+  <div class="sign"><p data-l="tanggal"></p><p>Laboran,</p><p class="signer" data-l="petugas"></p></div>
+</article>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
