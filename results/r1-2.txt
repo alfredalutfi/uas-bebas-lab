@@ -1,0 +1,48 @@
+ Container bebas-lab-k6-run-37b9ec8c0cfa Creating 
+ Container bebas-lab-k6-run-37b9ec8c0cfa Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✗ 'p(95)<300' p(95)=402.46ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 28106   935.412489/s
+    checks_succeeded...: 100.00% 28106 out of 28106
+    checks_failed......: 0.00%   0 out of 28106
+
+    ✓ status sesuai
+    ✓ ada header X-Handled-By
+
+    CUSTOM
+    requests_per_replica...........: 14053  467.706244/s
+
+    HTTP
+    http_req_duration..............: avg=157.33ms min=336.7µs med=174.78ms p(90)=276.98ms p(95)=402.46ms max=1.1s 
+      { expected_response:true }...: avg=157.33ms min=336.7µs med=174.78ms p(90)=276.98ms p(95)=402.46ms max=1.1s 
+    http_req_failed................: 0.00%  0 out of 14053
+    http_reqs......................: 14053  467.706244/s
+
+    EXECUTION
+    iteration_duration.............: avg=290.25ms min=100.4ms med=284.77ms p(90)=516.61ms p(95)=718.82ms max=1.99s
+    iterations.....................: 11671  388.429487/s
+    vus............................: 2      min=2          max=150
+    vus_max........................: 150    min=150        max=150
+
+    NETWORK
+    data_received..................: 38 MB  1.3 MB/s
+    data_sent......................: 1.5 MB 51 kB/s
+
+
+
+time="2026-12-22T14:28:55Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
+

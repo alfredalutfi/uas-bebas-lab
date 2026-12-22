@@ -1,0 +1,147 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "status sesuai": {
+                "name": "status sesuai",
+                "path": "::status sesuai",
+                "id": "1090f5003372ceb11aeebd878a9a9a81",
+                "passes": 14053,
+                "fails": 0
+            },
+            "ada header X-Handled-By": {
+                "name": "ada header X-Handled-By",
+                "path": "::ada header X-Handled-By",
+                "id": "b2d2cabea8ad7b694dd66b357c0a3a77",
+                "passes": 14053,
+                "fails": 0
+            }
+        }
+    },
+    "metrics": {
+        "http_req_blocked": {
+            "avg": 0.004601093930121483,
+            "min": 0.000458,
+            "med": 0.001167,
+            "p(90)": 0.001958,
+            "p(95)": 0.00275,
+            "max": 13.603208
+        },
+        "vus": {
+            "value": 2,
+            "min": 2,
+            "max": 150
+        },
+        "http_reqs": {
+            "count": 14053,
+            "rate": 467.7062443617541
+        },
+        "vus_max": {
+            "value": 150,
+            "min": 150,
+            "max": 150
+        },
+        "iteration_duration": {
+            "max": 1999.812585,
+            "avg": 290.2531532801819,
+            "min": 100.40825,
+            "med": 284.776,
+            "p(90)": 516.618167,
+            "p(95)": 718.8231465
+        },
+        "http_req_receiving": {
+            "avg": 0.026305217604781838,
+            "min": 0.004125,
+            "med": 0.01925,
+            "p(90)": 0.048083,
+            "p(95)": 0.0635834,
+            "max": 0.967458
+        },
+        "requests_per_replica": {
+            "count": 14053,
+            "rate": 467.7062443617541
+        },
+        "http_req_connecting": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "max": 13.56825,
+            "avg": 0.0026388704902867706,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_waiting": {
+            "med": 174.7535,
+            "p(90)": 276.9329998,
+            "p(95)": 402.43243419999965,
+            "max": 1108.813126,
+            "avg": 157.30420621710618,
+            "min": 0.323542
+        },
+        "data_received": {
+            "count": 37875106,
+            "rate": 1260543.9110555283
+        },
+        "iterations": {
+            "count": 11671,
+            "rate": 388.42948679613124
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 14053,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_sending": {
+            "avg": 0.004533947555681971,
+            "min": 0.001416,
+            "med": 0.003042,
+            "p(90)": 0.007333,
+            "p(95)": 0.011125,
+            "max": 0.652292
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "max": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0
+        },
+        "data_sent": {
+            "count": 1528220,
+            "rate": 50861.59800459118
+        },
+        "checks": {
+            "passes": 28106,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 402.46863339999965,
+            "max": 1108.848833,
+            "avg": 157.33504538226686,
+            "min": 0.336709,
+            "med": 174.786166,
+            "p(90)": 276.9879336
+        },
+        "http_req_duration": {
+            "avg": 157.33504538226686,
+            "min": 0.336709,
+            "med": 174.786166,
+            "p(90)": 276.9879336,
+            "p(95)": 402.46863339999965,
+            "max": 1108.848833,
+            "thresholds": {
+                "p(95)<300": true
+            }
+        }
+    }
+}

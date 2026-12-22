@@ -1,0 +1,50 @@
+name: bebas-lab
+
+services:
+  loadbalancer:
+    build: ./frontend
+    image: bebas-lab-loadbalancer:latest
+    ports:
+      - "${HOST_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [app-net]
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      target: runtime
+    image: bebas-lab-backend:latest
+    # Hanya "expose": tidak ada port host, sehingga bebas di-scale tanpa bentrok.
+    expose:
+      - "5000"
+    volumes:
+      - lab-clearance-data:/data
+    networks: [app-net]
+    restart: unless-stopped
+    # Jatah CPU per replika sama, agar pembandingan 1 vs N replika terukur.
+    cpus: 0.5
+    mem_limit: 256m
+
+  # Hanya aktif saat dipanggil: docker compose run --rm k6
+  k6:
+    image: grafana/k6:latest
+    profiles: [test]
+    environment:
+      BASE_URL: http://loadbalancer
+      PEAK_VUS: ${PEAK_VUS:-150}
+    volumes:
+      - ./tests:/tests
+    command: run /tests/stress_test.js
+    networks: [app-net]
+
+networks:
+  # Nama asli di Docker: bebas-lab_app-net (diberi awalan proyek agar tidak bentrok).
+  app-net:
+    driver: bridge
+
+volumes:
+  lab-clearance-data:
+    name: lab-clearance-data

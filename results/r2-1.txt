@@ -1,0 +1,46 @@
+ Container bebas-lab-k6-run-83be9cee83f5 Creating 
+ Container bebas-lab-k6-run-83be9cee83f5 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<300' p(95)=101.17ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 64478   2142.027619/s
+    checks_succeeded...: 100.00% 64478 out of 64478
+    checks_failed......: 0.00%   0 out of 64478
+
+    ✓ status sesuai
+    ✓ ada header X-Handled-By
+
+    CUSTOM
+    requests_per_replica...........: 32239  1071.013809/s
+
+    HTTP
+    http_req_duration..............: avg=21.47ms  min=345.66µs med=1.74ms   p(90)=82.52ms  p(95)=101.17ms max=614ms
+      { expected_response:true }...: avg=21.47ms  min=345.66µs med=1.74ms   p(90)=82.52ms  p(95)=101.17ms max=614ms
+    http_req_failed................: 0.00%  0 out of 32239
+    http_reqs......................: 32239  1071.013809/s
+
+    EXECUTION
+    iteration_duration.............: avg=126.19ms min=100.4ms  med=102.13ms p(90)=186.38ms p(95)=215.72ms max=1.11s
+    iterations.....................: 26807  890.557002/s
+    vus............................: 4      min=4          max=150
+    vus_max........................: 150    min=150        max=150
+
+    NETWORK
+    data_received..................: 53 MB  1.8 MB/s
+    data_sent......................: 3.5 MB 116 kB/s
+
+
+

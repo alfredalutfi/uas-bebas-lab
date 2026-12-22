@@ -1,0 +1,147 @@
+{
+    "root_group": {
+        "checks": {
+            "status sesuai": {
+                "name": "status sesuai",
+                "path": "::status sesuai",
+                "id": "1090f5003372ceb11aeebd878a9a9a81",
+                "passes": 13620,
+                "fails": 0
+            },
+            "ada header X-Handled-By": {
+                "name": "ada header X-Handled-By",
+                "path": "::ada header X-Handled-By",
+                "id": "b2d2cabea8ad7b694dd66b357c0a3a77",
+                "passes": 13620,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    },
+    "metrics": {
+        "iterations": {
+            "rate": 376.8740249669383,
+            "count": 11332
+        },
+        "iteration_duration": {
+            "avg": 299.86339487451505,
+            "min": 100.422,
+            "med": 292.0128545,
+            "p(90)": 593.4128548,
+            "p(95)": 777.77912325,
+            "max": 2227.996918
+        },
+        "http_reqs": {
+            "count": 13620,
+            "rate": 452.96719202697665
+        },
+        "vus": {
+            "max": 150,
+            "value": 2,
+            "min": 2
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 27240,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "data_received": {
+            "count": 36514292,
+            "rate": 1214374.1788614609
+        },
+        "http_req_connecting": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "max": 8.309709,
+            "avg": 0.0023637420704845816,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_blocked": {
+            "min": 0.0005,
+            "med": 0.001125,
+            "p(90)": 0.001958,
+            "p(95)": 0.003,
+            "max": 8.385416,
+            "avg": 0.004332842364170225
+        },
+        "http_req_sending": {
+            "avg": 0.0045955350954478115,
+            "min": 0.001209,
+            "med": 0.002958,
+            "p(90)": 0.007504100000000012,
+            "p(95)": 0.011667,
+            "max": 0.804375
+        },
+        "http_req_waiting": {
+            "p(90)": 288.3114003,
+            "p(95)": 425.1308023999987,
+            "max": 1108.632334,
+            "avg": 165.84422436248119,
+            "min": 0.320084,
+            "med": 189.77775
+        },
+        "requests_per_replica": {
+            "count": 13620,
+            "rate": 452.96719202697665
+        },
+        "data_sent": {
+            "count": 1478732,
+            "rate": 49178.93405289539
+        },
+        "vus_max": {
+            "max": 150,
+            "value": 150,
+            "min": 150
+        },
+        "http_req_receiving": {
+            "p(90)": 0.0482911,
+            "p(95)": 0.06287709999999998,
+            "max": 0.563375,
+            "avg": 0.025789180323054394,
+            "min": 0.003916,
+            "med": 0.018792
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 0.332709,
+            "med": 189.806771,
+            "p(90)": 288.35216280000003,
+            "p(95)": 425.15748784999863,
+            "max": 1108.699,
+            "avg": 165.8746090779002
+        },
+        "http_req_tls_handshaking": {
+            "max": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_duration": {
+            "avg": 165.8746090779002,
+            "min": 0.332709,
+            "med": 189.806771,
+            "p(90)": 288.35216280000003,
+            "p(95)": 425.15748784999863,
+            "max": 1108.699,
+            "thresholds": {
+                "p(95)<300": true
+            }
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 13620,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        }
+    }
+}

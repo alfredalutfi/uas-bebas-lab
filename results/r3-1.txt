@@ -1,0 +1,46 @@
+ Container bebas-lab-k6-run-f4403eb47f84 Creating 
+ Container bebas-lab-k6-run-f4403eb47f84 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<300' p(95)=17.27ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 76736   2553.211715/s
+    checks_succeeded...: 100.00% 76736 out of 76736
+    checks_failed......: 0.00%   0 out of 76736
+
+    ✓ status sesuai
+    ✓ ada header X-Handled-By
+
+    CUSTOM
+    requests_per_replica...........: 38368  1276.605857/s
+
+    HTTP
+    http_req_duration..............: avg=4.91ms   min=346.12µs med=941.72µs p(90)=4.88ms   p(95)=17.27ms  max=492.34ms
+      { expected_response:true }...: avg=4.91ms   min=346.12µs med=941.72µs p(90)=4.88ms   p(95)=17.27ms  max=492.34ms
+    http_req_failed................: 0.00%  0 out of 38368
+    http_reqs......................: 38368  1276.605857/s
+
+    EXECUTION
+    iteration_duration.............: avg=106.32ms min=100.4ms  med=101.4ms  p(90)=107.41ms p(95)=123.12ms max=594.23ms
+    iterations.....................: 31824  1058.869496/s
+    vus............................: 2      min=2          max=150
+    vus_max........................: 150    min=150        max=150
+
+    NETWORK
+    data_received..................: 45 MB  1.5 MB/s
+    data_sent......................: 4.2 MB 139 kB/s
+
+
+

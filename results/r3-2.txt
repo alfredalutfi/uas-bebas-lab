@@ -1,0 +1,46 @@
+ Container bebas-lab-k6-run-4bd89fc219fc Creating 
+ Container bebas-lab-k6-run-4bd89fc219fc Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<300' p(95)=15.44ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 76558   2551.678197/s
+    checks_succeeded...: 100.00% 76558 out of 76558
+    checks_failed......: 0.00%   0 out of 76558
+
+    ✓ status sesuai
+    ✓ ada header X-Handled-By
+
+    CUSTOM
+    requests_per_replica...........: 38279  1275.839099/s
+
+    HTTP
+    http_req_duration..............: avg=5.16ms   min=351.41µs med=973µs    p(90)=4.9ms   p(95)=15.44ms max=526.61ms
+      { expected_response:true }...: avg=5.16ms   min=351.41µs med=973µs    p(90)=4.9ms   p(95)=15.44ms max=526.61ms
+    http_req_failed................: 0.00%  0 out of 38279
+    http_reqs......................: 38279  1275.839099/s
+
+    EXECUTION
+    iteration_duration.............: avg=106.62ms min=100.41ms med=101.41ms p(90)=107.4ms p(95)=123.7ms max=719.34ms
+    iterations.....................: 31727  1057.460934/s
+    vus............................: 2      min=2          max=150
+    vus_max........................: 150    min=150        max=150
+
+    NETWORK
+    data_received..................: 46 MB  1.5 MB/s
+    data_sent......................: 4.2 MB 139 kB/s
+
+
+

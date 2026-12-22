@@ -1,0 +1,147 @@
+{
+    "metrics": {
+        "http_req_connecting": {
+            "avg": 0.0011584708640128855,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "max": 19.246083
+        },
+        "iterations": {
+            "count": 28990,
+            "rate": 963.9897109818135
+        },
+        "vus_max": {
+            "value": 150,
+            "min": 150,
+            "max": 150
+        },
+        "requests_per_replica": {
+            "count": 34768,
+            "rate": 1156.1226033603205
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 1.336188,
+            "p(90)": 67.45765000000002,
+            "p(95)": 89.82326865,
+            "max": 534.399042,
+            "avg": 13.627377027151386,
+            "min": 0.347458
+        },
+        "http_req_blocked": {
+            "avg": 0.0027366531580763093,
+            "min": 0.000458,
+            "med": 0.001083,
+            "p(90)": 0.00175,
+            "p(95)": 0.002708,
+            "max": 19.283208
+        },
+        "data_sent": {
+            "count": 3773267,
+            "rate": 125470.5265535431
+        },
+        "checks": {
+            "passes": 69536,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_req_duration": {
+            "avg": 13.627377027151386,
+            "min": 0.347458,
+            "med": 1.336188,
+            "p(90)": 67.45765000000002,
+            "p(95)": 89.82326865,
+            "max": 534.399042,
+            "thresholds": {
+                "p(95)<300": false
+            }
+        },
+        "http_req_receiving": {
+            "min": 0.003791,
+            "med": 0.013375,
+            "p(90)": 0.0395,
+            "p(95)": 0.05256864999999993,
+            "max": 0.762541,
+            "avg": 0.01945692892890024
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "http_req_failed": {
+            "fails": 34768,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "iteration_duration": {
+            "avg": 116.69992924429152,
+            "min": 100.403334,
+            "med": 101.7453955,
+            "p(90)": 175.01720380000003,
+            "p(95)": 194.3650856,
+            "max": 688.812834
+        },
+        "http_req_waiting": {
+            "p(95)": 89.80133980000001,
+            "max": 534.378125,
+            "avg": 13.603923939340792,
+            "min": 0.336041,
+            "med": 1.312958,
+            "p(90)": 67.43722080000002
+        },
+        "http_reqs": {
+            "count": 34768,
+            "rate": 1156.1226033603205
+        },
+        "http_req_sending": {
+            "avg": 0.003996158881730174,
+            "min": 0.001209,
+            "med": 0.002667,
+            "p(90)": 0.006208,
+            "p(95)": 0.009833,
+            "max": 0.322417
+        },
+        "data_received": {
+            "count": 49903526,
+            "rate": 1659416.5438328187
+        },
+        "vus": {
+            "max": 150,
+            "value": 2,
+            "min": 2
+        }
+    },
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "status sesuai": {
+                "name": "status sesuai",
+                "path": "::status sesuai",
+                "id": "1090f5003372ceb11aeebd878a9a9a81",
+                "passes": 34768,
+                "fails": 0
+            },
+            "ada header X-Handled-By": {
+                "path": "::ada header X-Handled-By",
+                "id": "b2d2cabea8ad7b694dd66b357c0a3a77",
+                "passes": 34768,
+                "fails": 0,
+                "name": "ada header X-Handled-By"
+            }
+        },
+        "name": ""
+    }
+}
