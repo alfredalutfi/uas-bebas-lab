@@ -84,9 +84,10 @@ function renderList(items, counts) {
   $('#rows').replaceChildren(...items.map(item => {
     const button = el('button', 'row');
     button.type = 'button';
-    const heading = el('span');
+    const heading = el('span', 'heading');
     heading.append(el('strong', '', item.nama), el('span', 'nim', item.nim));
-    button.append(heading, el('span', 'status ' + item.status, item.status), el('span', 'judul', item.judul_ta));
+    const date = el('span', 'date', formatDate(item.created_at, { dateStyle: 'medium' }));
+    button.append(heading, el('span', 'judul', item.judul_ta), date, el('span', 'status ' + item.status, item.status));
     button.addEventListener('click', () => openDetail(item.id));
     const li = el('li');
     li.append(button);
@@ -107,6 +108,7 @@ $('#filters').addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   state.status = button.dataset.status;
+  $('#folder').dataset.status = state.status; // warna map mengikuti tab yang dipilih
   document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   loadList();
 });
@@ -155,8 +157,11 @@ function renderDetail(item) {
   $('#detail-name').textContent = item.nama;
   $('#detail-nim').textContent = 'NIM ' + item.nim;
   $('#detail-title').textContent = item.judul_ta;
-  $('#detail-status').replaceChildren(el('span', 'status ' + item.status, item.status));
-  if (item.nomor_surat) $('#detail-status').append(' Nomor ' + item.nomor_surat);
+  dialog.dataset.status = item.status;
+  // Status final tampil sebagai cap; Pending cukup label biasa.
+  const mark = el('span', (pending ? 'status ' : 'stamp ') + item.status, item.status);
+  if (item.nomor_surat) mark.append(el('small', '', item.nomor_surat));
+  $('#detail-status').replaceChildren(mark);
   $('#history').replaceChildren(...item.riwayat.map(entry => {
     const li = el('li', '', entry.status_lama ? `${entry.status_lama} → ${entry.status_baru}` : entry.status_baru);
     if (entry.catatan) li.append(': ' + entry.catatan);
@@ -244,16 +249,30 @@ $('#print').addEventListener('click', () => {
 $('#probe').addEventListener('click', event => {
   withBusy([event.target], async () => {
     const hits = new Map();
+    const box = $('#distribution');
+    const strip = el('span', 'strip');
+    const legend = el('span', 'legend');
+    const caption = el('span', '', 'Mengirim 10 request...');
+    strip.setAttribute('aria-hidden', 'true');
+    box.replaceChildren(caption, strip, legend);
+    box.hidden = false;
     try {
-      for (let i = 0; i < 10; i++) {
+      // Kotak ke-n diwarnai menurut kontainer yang menjawab request ke-n.
+      for (let i = 1; i <= 10; i++) {
         const { handledBy } = await api('/health');
-        hits.set(handledBy, (hits.get(handledBy) || 0) + 1);
+        const id = handledBy || 'tidak diketahui';
+        hits.set(id, (hits.get(id) || 0) + 1);
+        const order = [...hits.keys()].indexOf(id) % 5;
+        strip.append(el('i', 'c' + order, i));
       }
-      const box = $('#distribution');
-      box.replaceChildren(el('span', '', `10 request dibagi ke ${hits.size} kontainer:`),
-        ...[...hits].map(([id, count]) => el('code', '', `${id} = ${count}`)));
-      box.hidden = false;
+      caption.textContent = `10 request dibagi ke ${hits.size} kontainer:`;
+      legend.replaceChildren(...[...hits].map(([id, count], order) => {
+        const entry = el('span', 'entry');
+        entry.append(el('i', 'c' + (order % 5)), el('code', '', id), ` ${count} request`);
+        return entry;
+      }));
     } catch (error) {
+      box.hidden = true;
       toast(error.message, true);
     }
   });

@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surat Bebas Laboratorium</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%230f5c55' d='M12 3h8v2h-1v7l8 14a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l8-14V5h-1z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <div>
+  <div class="brand">
     <h1>Surat Bebas Laboratorium</h1>
     <p>Pengajuan mahasiswa dan verifikasi laboran</p>
   </div>
@@ -18,9 +21,8 @@
     <code id="replica">-</code>
     <button type="button" id="probe" class="quiet">Uji 10 request</button>
   </div>
+  <div id="distribution" class="distribution" hidden></div>
 </header>
-
-<div id="distribution" class="distribution" hidden></div>
 
 <main>
   <section class="panel" aria-labelledby="form-title">
@@ -31,11 +33,13 @@
         <small class="error" data-for="nama"></small>
       </label>
       <label>NIM
-        <input name="nim" maxlength="15" inputmode="numeric" autocomplete="off">
+        <input name="nim" maxlength="15" inputmode="numeric" autocomplete="off" aria-describedby="hint-nim">
+        <small class="hint" id="hint-nim">8 sampai 15 angka</small>
         <small class="error" data-for="nim"></small>
       </label>
       <label>Judul tugas akhir
-        <textarea name="judul_ta" rows="4" maxlength="250"></textarea>
+        <textarea name="judul_ta" rows="3" maxlength="250" aria-describedby="hint-judul"></textarea>
+        <small class="hint" id="hint-judul">Minimal 10 karakter</small>
         <small class="error" data-for="judul_ta"></small>
       </label>
       <div class="actions">
@@ -56,8 +60,10 @@
       <button type="button" data-status="Disetujui" aria-pressed="false">Disetujui <b></b></button>
       <button type="button" data-status="Ditolak" aria-pressed="false">Ditolak <b></b></button>
     </div>
-    <ul id="rows"></ul>
-    <p id="empty" class="empty" hidden></p>
+    <div class="folder" id="folder">
+      <ul id="rows"></ul>
+      <p id="empty" class="empty" hidden></p>
+    </div>
   </section>
 </main>
 
@@ -69,9 +75,12 @@
     </div>
     <button type="button" class="quiet" data-close>Tutup</button>
   </div>
-  <p id="detail-title" class="thesis"></p>
-  <p id="detail-status"></p>
+  <div class="summary">
+    <p id="detail-title" class="thesis"></p>
+    <p id="detail-status"></p>
+  </div>
 
+  <div class="dialog-body">
   <form id="verify-form" novalidate>
     <h3>Verifikasi laboran</h3>
     <label>Nama laboran
@@ -88,8 +97,11 @@
     </div>
   </form>
 
-  <h3>Riwayat status</h3>
-  <ol id="history"></ol>
+  <section>
+    <h3>Riwayat status</h3>
+    <ol id="history"></ol>
+  </section>
+  </div>
 
   <div class="actions foot">
     <button type="button" id="print">Cetak surat</button>
