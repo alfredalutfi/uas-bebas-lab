@@ -204,7 +204,7 @@ def handle_unexpected(error):
 def health():
     with database() as conn:
         conn.execute("SELECT COUNT(*) FROM applications").fetchone()
-    return reply(status="healthy", database="ok")
+    return reply(status="healthy", database="ok", versi="1.1.0")
 
 
 @app.get("/applications")
